@@ -133,7 +133,7 @@ const renderCover = (block) => `<header class="bulletin-identity"><h1>${escapeHt
 const renderEditionTable = (block) => {
   const hasMarker = block.leadingMarker || block.rows?.some((row) => row?.[0] === '*');
   const columns = noHeaderTableBlocks.has(block.id) ? undefined : block.columns;
-  return `${block.subtitle ? `<p>${escapeHtml(block.subtitle)}</p>` : ''}${(block.facts || []).map((fact) => `<p>${escapeHtml(fact)}</p>`).join('')}${table(columns, block.rows, hasMarker)}`;
+  return `${block.subtitle ? `<p>${escapeHtml(block.subtitle)}</p>` : ''}${(block.facts || []).map((fact) => `<p>${escapeHtml(fact)}</p>`).join('')}${table(columns, block.rows, hasMarker)}${block.footnote ? `<p>${escapeHtml(block.footnote)}</p>` : ''}`;
 };
 const numberedItemParts = (item, index) => {
   if (Array.isArray(item)) return { number: item[0] ?? String(index + 1), lines: item.slice(1) };
