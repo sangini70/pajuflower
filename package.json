@@ -11,6 +11,7 @@
     "seo:register": "node scripts/register-approved-seo.mjs",
     "seo:test": "node scripts/seo-content.test.mjs",
     "video:test": "node scripts/video-structured-data.test.mjs",
+    "fulltext:test": "node scripts/full-text-sermon.test.mjs",
     "validate": "node scripts/validate-content.test.mjs",
     "draft:test": "node scripts/create-content-draft.test.mjs",
     "register:test": "node scripts/register-approved-content.test.mjs",

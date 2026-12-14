@@ -90,6 +90,7 @@ const publicSermon = (draft) => {
     scripture: sourceSermon.scripture,
     preacher: sourceSermon.preacher,
     summary: sourceSermon.summary ?? null,
+    ...(sourceSermon.fullText ? { fullText: sourceSermon.fullText } : {}),
     youtubeUrl: sourceSermon.youtubeUrl ?? null,
     thumbnail: sourceSermon.thumbnail ?? null,
     publicStatus: 'published',

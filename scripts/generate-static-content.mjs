@@ -128,6 +128,7 @@ const listPage = (kind, items, title, description, cardRenderer, pathname) => sh
 const sermonDetail = (sermon) => {
   const bulletin = bulletinBySermonId.get(sermon.id);
   const seo = seoValue(sermon, createSermonSeo(sermon, bulletin));
+  const detailBody = sermon.fullText || sermon.summary;
   const videoId = youtubeIdFromUrl(sermon.youtubeUrl);
   const video = videoId ? `${youtubeEmbed(sermon)}<a class="content-button" href="${escapeHtml(sermon.youtubeUrl)}" target="_blank" rel="noopener noreferrer">유튜브에서 보기</a>` : '';
   const bulletinLink = bulletin ? `<a class="content-link" href="/bulletins/${escapeHtml(bulletin.slug)}/">관련 주보 보기 →</a>` : '';
@@ -136,7 +137,7 @@ const sermonDetail = (sermon) => {
     '@type': 'Article',
     headline: sermon.title,
     description: seo.description,
-    articleBody: sermon.summary,
+    articleBody: detailBody,
     datePublished: isoDate(sermon.date),
     author: { '@type': 'Person', name: sermon.preacher },
     publisher: { '@type': 'Church', name: '파주꽃동산교회', url: canonical('/') },
@@ -168,7 +169,7 @@ const sermonDetail = (sermon) => {
         { name: sermon.title, pathname: `/sermons/${sermon.slug}/` }
       ])
     ],
-    body: `<article class="content-detail"><p class="content-eyebrow">설교 · ${escapeHtml(sermon.date)}</p><h1>${escapeHtml(sermon.title)}</h1><dl class="content-meta"><div><dt>성경 본문</dt><dd>${escapeHtml(sermon.scripture)}</dd></div><div><dt>설교자</dt><dd>${escapeHtml(sermon.preacher)}</dd></div></dl><div class="sermon-manuscript">${renderSermonBody(sermon.summary)}</div><div class="content-actions">${video}${bulletinLink}</div></article>`
+    body: `<article class="content-detail"><p class="content-eyebrow">설교 · ${escapeHtml(sermon.date)}</p><h1>${escapeHtml(sermon.title)}</h1><dl class="content-meta"><div><dt>성경 본문</dt><dd>${escapeHtml(sermon.scripture)}</dd></div><div><dt>설교자</dt><dd>${escapeHtml(sermon.preacher)}</dd></div></dl><div class="sermon-manuscript">${renderSermonBody(detailBody)}</div><div class="content-actions">${video}${bulletinLink}</div></article>`
   });
 };
 
